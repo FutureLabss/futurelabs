@@ -1,0 +1,12 @@
+// futurelabs.ng on Cloudflare Workers static assets: the static export in out/.
+// There is no Worker script, so no request ever runs code.
+{
+  "name": "futurelabs-ng",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-export const dynamic = "force-dynamic";
-
 import work from "@/app/assets/images/work.png";
 // import PricingCard from "../components/PricingCard";
 import { courses } from "@/data/data";
