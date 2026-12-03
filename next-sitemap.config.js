@@ -5,4 +5,6 @@ module.exports = {
   generateIndexSitemap: true,
   exclude: ["/404", "/_not-found"], // Optional
   sitemapSize: 7000,
+  // Static export: write sitemap and robots.txt next to the exported pages.
+  outDir: "out",
 };
