@@ -46,6 +46,13 @@ export const BANK = { bank: "Moniepoint MFB", account: "8288339819", name: "Futu
  */
 export const PAY_ENDPOINT = process.env.NEXT_PUBLIC_GENESIS_PAY_URL ?? "";
 /** Optional Supabase publishable (anon) key some function gateways require. */
+/**
+ * Sign-ups are also saved to the LMS as CRM leads (same capture-lead function the
+ * admin sign-in page uses), so nobody is lost if they never send the WhatsApp message.
+ */
+export const LEAD_ENDPOINT =
+  process.env.NEXT_PUBLIC_GENESIS_LEAD_URL ??
+  "https://ozjxktxbzhkujavmzjrf.supabase.co/functions/v1/capture-lead";
 export const PAY_API_KEY = process.env.NEXT_PUBLIC_GENESIS_PAY_KEY ?? "";
 
 export const COURSES = [

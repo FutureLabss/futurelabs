@@ -13,6 +13,7 @@ import {
   NIGER_DELTA_STATES,
   PAY_API_KEY,
   PAY_ENDPOINT,
+  LEAD_ENDPOINT,
   PHONE_DISPLAY,
   PRICE_NORMAL,
   SEATS_AVAILABLE,
@@ -130,6 +131,30 @@ export default function Genesis2Client() {
         `State: ${form.state}\nAge: ${age}\nCourse: ${course.title}\nSeats: ${seats}\n` +
         `Total: ${naira(total)}` +
         (Object.keys(utm).length ? `\nSource: ${utm.utm_source ?? ""} ${utm.utm_campaign ?? ""}` : "");
+      // Save the sign-up in the LMS too, so it is not lost if the WhatsApp message is never sent.
+      // Fire and forget: it must never block opening WhatsApp.
+      try {
+        void fetch(LEAD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            hub_slug: "futurelabs",
+            full_name: form.full_name.trim(),
+            email: form.email.trim(),
+            phone,
+            source: "website",
+            source_detail: `Project Genesis 2 | ${course.title} | ${seats} seat(s) | ${form.state} | age ${age}`,
+            utm_source: utm.utm_source,
+            utm_medium: utm.utm_medium,
+            utm_campaign: utm.utm_campaign,
+            marketing_consent: whatsappOptIn,
+            website,
+          }),
+        }).catch(() => undefined);
+      } catch {
+        /* never block the WhatsApp hand-off */
+      }
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       setFallbackSent(true);
       return;
