@@ -5,7 +5,11 @@ import frame2 from "@/app/assets/images/Frame2.jpg";
 import frame3 from "@/app/assets/images/Frame3.jpg";
 import frame5 from "@/app/assets/images/Frame5.jpg";
 import frame6 from "@/app/assets/images/Frame6.jpg";
-import work from "@/app/assets/images/work.png";
+import frame4 from "@/app/assets/images/Frame4.jpg";
+import focus from "@/app/assets/images/focus.jpg";
+import hero3 from "@/app/assets/images/hero--3.jpg";
+import hero4 from "@/app/assets/images/hero--4.jpg";
+import hero5 from "@/app/assets/images/hero--5.jpg";
 
 /**
  * The single source of truth for the Academy catalogue (the 10-course flyer).
@@ -101,7 +105,7 @@ export const courses: Course[] = [
     chooseIf: "You want to build systems that learn from data.",
     mode: "Hybrid",
     nextCohort: "18 January 2027",
-    image: work,
+    image: hero5,
   },
   {
     slug: "ai-automation",
@@ -122,7 +126,7 @@ export const courses: Course[] = [
     chooseIf: "You want to work faster by automating what you already do.",
     mode: "Hybrid",
     nextCohort: "18 January 2027",
-    image: work,
+    image: frame4,
   },
   {
     slug: "cybersecurity",
@@ -145,7 +149,7 @@ export const courses: Course[] = [
     chooseIf: "You want to protect systems and data for a living.",
     mode: "Hybrid",
     nextCohort: "18 January 2027",
-    image: work,
+    image: focus,
   },
   {
     slug: "data-analysis",
@@ -250,7 +254,7 @@ export const courses: Course[] = [
     chooseIf: "You want flexible remote work serving clients around the world.",
     mode: "Hybrid",
     nextCohort: "18 January 2027",
-    image: work,
+    image: hero4,
   },
   {
     slug: "content-creation",
@@ -271,7 +275,7 @@ export const courses: Course[] = [
     chooseIf: "You want to build an audience or create content for brands.",
     mode: "Hybrid",
     nextCohort: "18 January 2027",
-    image: work,
+    image: hero3,
   },
 ];
 

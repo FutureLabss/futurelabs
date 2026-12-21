@@ -302,6 +302,34 @@ export default function Genesis2Client() {
         </p>
       </section>
 
+      {/* 3b. Financial benefits of a tech skill */}
+      <section className="mx-auto max-w-5xl px-4 py-10">
+        <h2 className="text-3xl font-extrabold italic md:text-4xl">
+          A skill that <span style={{ color: ORANGE }}>pays you back</span>
+        </h2>
+        <p className="mt-3 text-sm md:text-base">
+          Businesses everywhere need people who can build websites and apps, design, run ads, analyse data and automate work. Here is what that can mean for your money.
+        </p>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {[
+            ["Earn from a skill, not just a job", "Employers hire for these skills, and you can also sell them directly to clients as a freelancer."],
+            ["Work for clients anywhere", "Most tech work can be done remotely, so you can serve customers in your city, across Nigeria or abroad."],
+            ["Start earning early", "Once you have a few projects to show, you can begin taking small paid jobs while you keep learning."],
+            ["Pay once, keep it for life", "You pay once and keep the skill. It can keep earning for you long after the course ends."],
+            ["Grow your own business", "Business owners can build their site, run their ads and read their numbers themselves, instead of paying someone each time."],
+            ["Build your own income streams", "Freelancing, a better-paid role, or a side income: a tech skill gives you more than one way to earn."],
+          ].map(([t, d]) => (
+            <div key={t} className="rounded-2xl bg-white p-4 shadow-sm">
+              <h3 className="font-semibold">{t}</h3>
+              <p className="mt-1 text-sm">{d}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs opacity-70">
+          What you earn depends on your effort, your course and the market. We do not promise a specific income.
+        </p>
+      </section>
+
       {/* 4. Who it's for */}
       <section className="mx-auto max-w-5xl px-4 py-10">
         <h2 className="text-3xl font-extrabold italic md:text-4xl">

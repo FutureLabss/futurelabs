@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MdOutlineAssignment } from "react-icons/md";
 import { PiStudent } from "react-icons/pi";
 import { FaArrowLeftLong, FaArrowRightLong } from "react-icons/fa6";
 
@@ -107,18 +106,19 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             <section className="mt-8">
               <h2 className="mb-2 text-xl font-bold">This course includes</h2>
               <ul className="space-y-3 rounded-md bg-white p-6 text-gray-600 shadow-sm">
-                <li className="flex items-center gap-2">
-                  <PiStudent aria-hidden="true" />
-                  <span className="font-semibold">
-                    Pre-recorded lessons for self-paced learning
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <MdOutlineAssignment aria-hidden="true" />
-                  <span className="font-semibold">
-                    Assignments to track progress
-                  </span>
-                </li>
+                {[
+                  "Hands-on projects every month, not just theory",
+                  "A capstone project for your portfolio",
+                  "Assignments to track your progress",
+                  course.mode === "Hybrid" ? "Hybrid classes: online and in person" : "Online classes",
+                  "Access to the Self-paced Learning Hub",
+                  "Flexible payment: start from ₦50,000, pay the rest in instalments",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <PiStudent aria-hidden="true" className="shrink-0" />
+                    <span className="font-semibold">{item}</span>
+                  </li>
+                ))}
               </ul>
             </section>
 
