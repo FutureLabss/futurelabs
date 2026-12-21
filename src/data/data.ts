@@ -149,6 +149,7 @@ import videorecord from "../app/assets/images/videorecord.png";
 import serviceimg5 from "../app/assets/images/service-img5.png";
 import serviceimg6 from "../app/assets/images/service-img6.png";
 import serviceimg7 from "../app/assets/images/service-img7.jpg"
+import serviceimg8 from "../app/assets/images/service-img8.jpg"
 import talentpool from "../app/assets/images/talentpool.png";
 
 export const servicesData = [
@@ -182,6 +183,13 @@ export const servicesData = [
     description: "Learn the skills you need for the jobs of today.",
     src: serviceimg7,
     href: "/projectgenesis",
+  },
+  {
+    service: "Project Genesis 2",
+    description:
+      "Christmas offer: learn a tech skill for ₦100,000 instead of ₦200,000. Classes start 18 January 2027. Sponsored by PIND.",
+    src: serviceimg8,
+    href: "/projectgenesis2",
   },
   {
     service: "Minimum Viable Products",
