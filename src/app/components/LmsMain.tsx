@@ -4,76 +4,14 @@ import nsikan from "@/app/assets/images/nsikan.jpg";
 import dev from "@/app/assets/images/dev.jpg";
 
 
-import { courses } from "@/data/courses-data";
-import { Course } from "@/app/const/courses";
+import CourseCatalogue from "./CourseCatalogue";
 
-import { FaArrowRightLong } from "react-icons/fa6";
-import Link from "next/link";
 import TestimonialCarousel from "./TestimonialsCarousel";
-
-// Add interface for course type
-
-// Update function with type
-const handleCourseClick = (course: Course) => {
-  localStorage.setItem("selectedCourse", JSON.stringify(course));
-};
 
 export default function LmsMain() {
   return (
     <div className="">
-      <div className="max-w-[100%] mx-auto">
-        {courses.map((course, index) => (
-          <section
-            key={index}
-            className={`flex flex-col md:flex-row justify-center max-w-[100%] mx-auto ${
-              course.order === "reverse" ? "md:flex-row-reverse" : ""
-            }`}
-          >
-            {/* Image Section */}
-            <div className="min-w-[50%]">
-              <Image
-                src={course.image}
-                alt={course.title}
-                width={600}
-                height={400}
-                className="object-cover w-full h-full"
-              />
-            </div>
-
-            {/* Content Section */}
-            <div className={`min-w-[50%] px-12 py-10 ${course.bgColor}`}>
-              <p className={`text-[1.4rem] ${course.textColor}`}>
-                Explore a World of{" "}
-                <span className={course.highlightColor}>Skills</span>
-              </p>
-              <h3
-                className={`mt-40 md:mt-60 ${course.textColor} text-[2rem] font-semibold`}
-              >
-                {course.title.split(" ")[0]} <br />
-                <span>{course.title.split(" ")[1]}</span>
-              </h3>
-              <p className={`mt-3 ${course.textColor} text-[0.8rem]`}>
-                {course.description}
-              </p>
-              <Link
-                href={{
-                  pathname: "/course-details",
-                  query: { course: JSON.stringify(course.title) },
-                }}
-                onClick={() => handleCourseClick(course)}
-                passHref
-              >
-                <article
-                  className={`mt-3 ${course.highlightColor} flex items-center gap-2`}
-                >
-                  <span className="text-[1rem] font-semibold">Learn More</span>
-                  <FaArrowRightLong />
-                </article>
-              </Link>
-            </div>
-          </section>
-        ))}
-      </div>
+      <CourseCatalogue />
 
       {/* Stat Section */}
       <section className="max-w-[700px] mx-auto mt-10">
