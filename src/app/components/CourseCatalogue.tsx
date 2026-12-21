@@ -14,17 +14,17 @@ export default function CourseCatalogue() {
         <span className="text-[#F57F20]">future</span> is hiring for
       </h2>
 
-      <ol className="mt-8 divide-y divide-dashed divide-gray-300 rounded-3xl bg-white p-3 shadow-sm md:p-6">
+      <ol className="mt-8 grid gap-3 md:grid-cols-2">
         {courses.map((course, i) => (
-          <li key={course.slug}>
+          <li key={course.slug} className="rounded-2xl bg-white shadow-sm">
             <Link
               href={`/academy/${course.slug}`}
-              className="group flex items-center gap-4 px-2 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F57F20] md:gap-6"
+              className="group flex h-full items-center gap-4 rounded-2xl px-4 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F57F20]"
             >
               <span
                 aria-hidden="true"
                 className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-[1rem] font-bold md:h-14 md:w-14 ${
-                  i % 2 === 0
+                  (i + Math.floor(i / 2)) % 2 === 0
                     ? "bg-[#F57F20] text-[#2A1A12]"
                     : "bg-[#2A1A12] text-[#F57F20]"
                 }`}
