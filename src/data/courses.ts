@@ -41,20 +41,21 @@ const NO_EXPERIENCE =
   "No prior experience is required. A laptop, a stable internet connection and a willingness to practise every week.";
 
 /**
- * Latest prices, the same for every course. Both plans work out to
- * NGN25,000 a month.
+ * Regular prices, the same for every course. Students can start with as little
+ * as MIN_FIRST_PAYMENT and pay the balance in instalments.
  */
+export const MIN_FIRST_PAYMENT = 50000;
+
 export interface Plan {
   id: "6-months" | "12-months";
   label: string;
   months: number;
   totalFee: number;
-  monthlyFee: number;
 }
 
 export const PLANS: Plan[] = [
-  { id: "6-months", label: "6 Months", months: 6, totalFee: 150000, monthlyFee: 25000 },
-  { id: "12-months", label: "1 Year", months: 12, totalFee: 300000, monthlyFee: 25000 },
+  { id: "6-months", label: "6 Months", months: 6, totalFee: 200000 },
+  { id: "12-months", label: "1 Year", months: 12, totalFee: 300000 },
 ];
 
 export const courses: Course[] = [

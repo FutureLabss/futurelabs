@@ -10,6 +10,7 @@ import AcademyNav from "@/app/components/AcademyNav";
 import CourseTabs from "@/app/components/CourseTabs";
 import Footer from "@/app/components/Footer";
 import {
+  MIN_FIRST_PAYMENT,
   PLANS,
   courses,
   formatNaira,
@@ -148,7 +149,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
                       {formatNaira(plan.totalFee)}
                     </dd>
                     <dd className="text-[0.85rem] text-white/80">
-                      or {formatNaira(plan.monthlyFee)} / month
+                      start from {formatNaira(MIN_FIRST_PAYMENT)}, pay the rest in instalments
                     </dd>
                   </div>
                 ))}
