@@ -79,6 +79,7 @@ export default function Genesis2Client() {
     course: "",
     seats: "1",
   });
+  const [whatsappOptIn, setWhatsappOptIn] = useState(false);
 
   useEffect(() => {
     setNow(Date.now());
@@ -149,6 +150,7 @@ export default function Genesis2Client() {
           course_slug: course.slug,
           course_title: course.title,
           seats,
+          whatsapp_opt_in: whatsappOptIn,
           utm,
           callback_url: `${window.location.origin}/projectgenesis2/thank-you`,
         }),
@@ -306,6 +308,7 @@ export default function Genesis2Client() {
             "Career switchers who want a new path",
             "Students and recent graduates",
             "Job seekers who want to be job-ready",
+            "Business owners who want digital skills to grow their business",
           ].map((t) => (
             <li key={t} className="rounded-2xl bg-white p-4 font-medium shadow-sm">
               {t}
@@ -400,6 +403,16 @@ export default function Genesis2Client() {
           {seats > 1 && (
             <p className="text-sm">We will message you on WhatsApp for the name, email and course of each extra seat holder.</p>
           )}
+
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4"
+              checked={whatsappOptIn}
+              onChange={(e) => setWhatsappOptIn(e.target.checked)}
+            />
+            <span>Message me on WhatsApp with my receipt, seat confirmation and class updates. (We always email you too.)</span>
+          </label>
 
           <div className="flex items-center justify-between rounded-2xl px-4 py-3" style={{ background: "#FFF1E8" }}>
             <span className="text-sm">
