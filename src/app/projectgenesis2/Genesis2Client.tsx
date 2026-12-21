@@ -80,6 +80,9 @@ export default function Genesis2Client() {
     seats: "1",
   });
   const [whatsappOptIn, setWhatsappOptIn] = useState(false);
+  // Bot guards: a hidden field real people never see, and when the page opened.
+  const [website, setWebsite] = useState("");
+  const [openedAt] = useState(() => Date.now());
 
   useEffect(() => {
     setNow(Date.now());
@@ -151,6 +154,8 @@ export default function Genesis2Client() {
           course_title: course.title,
           seats,
           whatsapp_opt_in: whatsappOptIn,
+          website,
+          elapsed_ms: Date.now() - openedAt,
           utm,
           callback_url: `${window.location.origin}/projectgenesis2/thank-you`,
         }),
@@ -343,6 +348,12 @@ export default function Genesis2Client() {
           Secure your <span style={{ color: ORANGE }}>seat</span>
         </h2>
         <form onSubmit={submit} className="mt-5 space-y-4 rounded-3xl bg-white p-5 shadow-sm md:p-7">
+          <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}>
+            <label>
+              Website
+              <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+            </label>
+          </div>
           <label className="block text-sm font-medium">
             Full name
             <input required autoComplete="name" className={input} value={form.full_name} onChange={set("full_name")} />

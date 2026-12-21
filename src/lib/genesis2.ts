@@ -15,7 +15,7 @@ export const MAX_SEATS_PER_ORDER = 5;
  * TODO(owner): the number of seats on offer. While null the page says "Seats are
  * limited" without a number. Set it, e.g. 50, to show "Only N seats".
  */
-export const SEATS_AVAILABLE: number | null = null;
+export const SEATS_AVAILABLE: number | null = 20;
 
 /** Genesis eligibility: Niger Delta residents aged 16 to 35. */
 export const MIN_AGE = 16;
