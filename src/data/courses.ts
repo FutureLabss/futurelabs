@@ -11,8 +11,8 @@ import work from "@/app/assets/images/work.png";
  * The single source of truth for the Academy catalogue (the 10-course flyer).
  * The catalogue page, course pages, sitemap and "Apply" links all read this.
  *
- * Pricing is the same for every course (see PLANS). `nextCohort: null` renders
- * as "Dates announced soon": set it once a cohort date is confirmed.
+ * Pricing is the same for every course (see PLANS). `nextCohort` (null renders
+ * as "Dates announced soon") is the next cohort start, currently 18 January 2027.
  *
  * DRAFT: `learn`, `tools`, `admission` and `chooseIf` were written from each
  * course's old description and tagline. Have the course lead review them.
@@ -76,7 +76,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want to build and ship working software end to end.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: frame1,
   },
   {
@@ -99,7 +99,7 @@ export const courses: Course[] = [
     ],
     chooseIf: "You want to build systems that learn from data.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: work,
   },
   {
@@ -120,7 +120,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want to work faster by automating what you already do.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: work,
   },
   {
@@ -143,7 +143,7 @@ export const courses: Course[] = [
     ],
     chooseIf: "You want to protect systems and data for a living.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: work,
   },
   {
@@ -164,7 +164,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You like finding answers in data and explaining them clearly.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: frame3,
   },
   {
@@ -185,7 +185,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want to design how websites and apps look and feel.",
     mode: "Online",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: frame2,
   },
   {
@@ -206,7 +206,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want to create brand visuals, posters and social graphics.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: frame5,
   },
   {
@@ -227,7 +227,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want to grow a business or brand online.",
     mode: "Online",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: frame6,
   },
   {
@@ -248,7 +248,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want flexible remote work serving clients around the world.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: work,
   },
   {
@@ -269,7 +269,7 @@ export const courses: Course[] = [
     admission: [NO_EXPERIENCE],
     chooseIf: "You want to build an audience or create content for brands.",
     mode: "Hybrid",
-    nextCohort: null,
+    nextCohort: "18 January 2027",
     image: work,
   },
 ];
