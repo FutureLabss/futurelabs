@@ -30,13 +30,48 @@ const ORANGE = "#FF904E";
 const CREAM = "#FFFAF7";
 
 /** Real student results go here. The section stays hidden until there are some. */
-const TESTIMONIALS: { name: string; result: string; quote: string }[] = [];
+// Alumni testimonials already published on futurelabs.ng (src/data/data.ts), used verbatim.
+const TESTIMONIALS: { name: string; result: string; quote: string }[] = [
+  {
+    name: "Justin Mark",
+    result: "Business Development Manager",
+    quote:
+      "My experience at Future Labs, coupled with the opportunity to collaborate with an incredible community of talented innovators, has propelled my career to new heights. It gave me global exposure, led to an invaluable role at one of Nigeria’s top talent accelerators, and ultimately, to my current position as a manager at a leading UK EdTech firm.",
+  },
+  {
+    name: "Usenmfon Uko",
+    result: "Developer",
+    quote:
+      "Every day, I am grateful for the people and opportunities that have made my tech journey a breeze. Especially when I took a leap of faith by quitting my teaching job as a classroom teacher to start a tech career with little savings. My strategy? It's either it works or it works.",
+  },
+  {
+    name: "Ukpono Titus",
+    result: "Developer",
+    quote:
+      "Futurelabs provided me with the perfect platform to grow as a software developer. Their guidance and support helped me transition to Alphapay, where I now develop enterprise software solutions.",
+  },
+  {
+    name: "Peter Ime",
+    result: "Software Engineer",
+    quote: "FutureLabs has been the shoulder I needed to hone my tech skills and build a successful career.",
+  },
+  {
+    name: "Awah Bright",
+    result: "Developer",
+    quote:
+      "The journey has not been smooth but I had a good start on the shoulder of @FutureLabsNG So if you are looking for a tech hub, community to join, visit them, their physical location is in Ikot Ekpene, Akwa Ibom State.",
+  },
+];
 
 const FAQ = [
   ["When do classes start?", `Classes start on ${CLASSES_START}.`],
   [
     "Is it online or physical?",
-    `Training is hybrid, followed by an internship. Physical sessions hold at ${ADDRESS}. We confirm your schedule on WhatsApp after you sign up.`,
+    `Training is hybrid, followed by an internship. Physical sessions hold at ${ADDRESS}. We confirm the exact class days and times with you after you sign up.`,
+  ],
+  [
+    "How long is the course?",
+    `The course runs for 6 months, with classes 3 times a week. Classes start on ${CLASSES_START}.`,
   ],
   [
     "Can I pay in instalments?",
@@ -320,8 +355,7 @@ export default function Genesis2Client() {
           ))}
         </div>
         <p className="mt-4 text-sm">
-          Hybrid training with an internship. Classes start {CLASSES_START} at {ADDRESS} and online.
-          {/* TODO(owner): confirm course duration and weekly schedule, then state them here. */}
+          Hybrid training with an internship. The course runs for 6 months, with classes 3 times a week. Classes start {CLASSES_START} at {ADDRESS} and online.
         </p>
       </section>
 
@@ -379,7 +413,7 @@ export default function Genesis2Client() {
       {/* 5. Proof (hidden until real testimonials are added) */}
       {TESTIMONIALS.length > 0 && (
         <section className="mx-auto max-w-5xl px-4 py-10">
-          <h2 className="text-3xl font-extrabold italic md:text-4xl">Real results</h2>
+          <h2 className="text-3xl font-extrabold italic md:text-4xl">What our alumni say</h2>
           <div className="mt-5 grid gap-3 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (
               <figure key={t.name} className="rounded-2xl bg-white p-5 shadow-sm">
