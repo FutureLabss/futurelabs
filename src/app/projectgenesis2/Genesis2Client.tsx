@@ -11,7 +11,6 @@ import {
   MAX_SEATS_PER_ORDER,
   MIN_AGE,
   NIGER_DELTA_STATES,
-  PAY_API_KEY,
   PAY_ENDPOINT,
   LEAD_ENDPOINT,
   PHONE_DISPLAY,
@@ -166,7 +165,6 @@ export default function Genesis2Client() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(PAY_API_KEY ? { apikey: PAY_API_KEY, Authorization: `Bearer ${PAY_API_KEY}` } : {}),
         },
         body: JSON.stringify({
           campaign: "project-genesis-2",

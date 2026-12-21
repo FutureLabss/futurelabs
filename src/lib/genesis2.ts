@@ -39,21 +39,24 @@ export const ADDRESS = "#3 Chubb Road, Ikot Ekpene";
 /** Moniepoint account for bank-transfer fallback (see future-enroll-track siteConfig). */
 export const BANK = { bank: "Moniepoint MFB", account: "8288339819", name: "FutureLabs Ltd" };
 
+const FUNCTIONS = "https://ozjxktxbzhkujavmzjrf.supabase.co/functions/v1";
+
 /**
- * Where the sign-up form posts. Set NEXT_PUBLIC_GENESIS_PAY_URL at build time to the
- * paystack-enroll-init edge function URL. While unset, the form opens a pre-filled
- * WhatsApp message instead, so no lead is lost before online payment is live.
+ * Where the sign-up form posts (the paystack-enroll-init edge function). The function is
+ * public and prices everything on the server, so no key is needed in the browser.
+ * Set NEXT_PUBLIC_GENESIS_PAY_URL to "off" to fall back to the WhatsApp message.
  */
-export const PAY_ENDPOINT = process.env.NEXT_PUBLIC_GENESIS_PAY_URL ?? "";
-/** Optional Supabase publishable (anon) key some function gateways require. */
+export const PAY_ENDPOINT =
+  process.env.NEXT_PUBLIC_GENESIS_PAY_URL === "off"
+    ? ""
+    : process.env.NEXT_PUBLIC_GENESIS_PAY_URL || `${FUNCTIONS}/paystack-enroll-init`;
+/** Confirms a payment by its Paystack reference and creates the enrollment. */
+export const VERIFY_ENDPOINT = `${FUNCTIONS}/paystack-verify`;
 /**
  * Sign-ups are also saved to the LMS as CRM leads (same capture-lead function the
  * admin sign-in page uses), so nobody is lost if they never send the WhatsApp message.
  */
-export const LEAD_ENDPOINT =
-  process.env.NEXT_PUBLIC_GENESIS_LEAD_URL ??
-  "https://ozjxktxbzhkujavmzjrf.supabase.co/functions/v1/capture-lead";
-export const PAY_API_KEY = process.env.NEXT_PUBLIC_GENESIS_PAY_KEY ?? "";
+export const LEAD_ENDPOINT = `${FUNCTIONS}/capture-lead`;
 
 export const COURSES = [
   { slug: "software-engineering", title: "Software Engineering", hook: "Turn ideas into apps people actually use." },
