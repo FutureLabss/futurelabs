@@ -57,8 +57,7 @@ function Navigation() {
         </Link>
         <Link
           aria-label="Academy"
-          href="https://ai.futurelabs.ng"
-          target="_blank"
+          href="/academy"
           role="link"
           className="text-secondary-default font-medium text-[14px] sm:text-[20px] font-manrope border border-secondary-default px-5 py-1 rounded hover:bg-secondary-default hover:text-white hover:scale-105 hover:shadow-md active:scale-95 transition-all duration-300 ease-in-out text-center"
         >
@@ -98,8 +97,7 @@ function Navigation() {
             Alumni
           </Link>
           <Link
-            href="https://ai.futurelabs.ng"
-            target="_blank"
+            href="/academy"
             className="text-secondary-default font-medium text-[16px] font-manrope border border-secondary-default px-5 py-2 rounded hover:bg-secondary-default hover:text-white active:scale-95 transition-all duration-300 ease-in-out"
             onClick={handleToggleSidebar}
           >

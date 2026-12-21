@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { applyUrl } from "@/lib/links";
 export default function LmsHero() {
   return (
     <section className="h-screen">
@@ -22,23 +23,24 @@ export default function LmsHero() {
           <p className="font-medium mt-3 text-white text-[0.8rem]">
             Learn, Create, and Thrive with Future-Ready Tech Skills
           </p>
-          <div className="mt-3">
-            <button
-              role="button"
-              aria-label="Apply now"
-              type="button"
-              className="font-semibold rounded-md bg-[#F57f20] px-12 py-3 text-white text-[0.8rem] flex items-center justify-center "
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Link
+              href="#courses"
+              className="font-semibold rounded-md bg-[#F57f20] px-10 py-3 text-white text-[0.8rem] flex items-center justify-center"
             >
-              <Link href="https://admin.futurelabs.ng/login" passHref>
-                Apply now
-              </Link>
-            </button>
+              Browse courses
+            </Link>
+            <a
+              href={applyUrl(undefined, "academy-hero")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold rounded-md border border-white px-10 py-3 text-white text-[0.8rem] flex items-center justify-center"
+            >
+              Apply now
+            </a>
           </div>
         </div>
       </div>
-      {/* <p>Where Your Journey to Infinite Possibilities Begins.</p>
-      <p>Learn, Create, and Thrive with Future-Ready Tech Skills</p>
-      <button>Apply now</button>. */}
     </section>
   );
 }

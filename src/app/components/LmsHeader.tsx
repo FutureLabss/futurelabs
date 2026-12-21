@@ -5,6 +5,7 @@ import logo from "@/app/assets/logo/Futurelabs-logo.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from "react-icons/io";
 import Link from "next/link";
+import { LEARNING_HUB_URL, loginUrl } from "@/lib/links";
 
 export default function LmsHeader() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -59,7 +60,8 @@ export default function LmsHeader() {
             <p className="border-l-2 py-2 sm:py-3 border-[#F57F20] flex items-center justify-center"></p> */}
             <button
               type="button"
-              aria-label="Open sidebar menu"
+              aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isSidebarOpen}
               role="button"
               onClick={toggleSidebar}
               className="cursor-pointer z-50 focus:outline-none"
@@ -81,23 +83,37 @@ export default function LmsHeader() {
         }`}
       >
         <div className="p-8 mt-20">
-          <ul className="space-y-8">
-            <Link
-              href="https://admin.futurelabs.ng/login"
-              target="_blank"
-            >
-              <li className="text-[1.1rem] font-semibold text-[#F57F20] cursor-pointer hover:text-[#F57F20] transition-colors">
-                Login
-              </li>
-            </Link>
-            <Link href="/academy">
-              {/* <li className="text-[1.1rem] font-semibold text-gray-400 cursor-pointer hover:text-[#F57F20] transition-colors">
-                Home
-              </li> */}
-            </Link>
-            {/* <li className="text-[1.1rem] font-semibold text-gray-400 cursor-pointer hover:text-[#F57F20] transition-colors">
-              Why Future Academy
-            </li> */}
+          <ul className="space-y-8 text-[1.1rem] font-semibold">
+            <li>
+              <Link href="#courses" onClick={toggleSidebar} className="text-[#F57F20]">
+                All courses
+              </Link>
+            </li>
+            <li>
+              <a
+                href={LEARNING_HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F57F20]"
+              >
+                Self-paced Learning Hub
+              </a>
+            </li>
+            <li>
+              <a
+                href={loginUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F57F20]"
+              >
+                Log in
+              </a>
+            </li>
+            <li>
+              <Link href="/" className="text-gray-500">
+                FutureLabs home
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
