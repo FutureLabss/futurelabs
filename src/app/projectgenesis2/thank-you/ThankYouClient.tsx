@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Navigation from "../../components/Navigation";
+import Footer from "../../components/Footer";
 import { ADDRESS, CLASSES_START, PHONE_DISPLAY, VERIFY_ENDPOINT, WHATSAPP_NUMBER } from "@/lib/genesis2";
 
 type State = "checking" | "confirmed" | "unconfirmed";
@@ -44,8 +46,12 @@ export default function ThankYouClient() {
   }, []);
 
   return (
+    <div>
+    <header className="sticky top-0 z-50 bg-white px-2 py-2 shadow-sm">
+      <Navigation />
+    </header>
     <main
-      className="flex min-h-screen items-center justify-center px-4 py-10"
+      className="flex min-h-[70vh] items-center justify-center px-4 py-10"
       style={{ background: "#FFFAF7", color: "#2B1A13", fontFamily: "Poppins, system-ui, sans-serif" }}
     >
       <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
@@ -90,5 +96,7 @@ export default function ThankYouClient() {
         </Link>
       </div>
     </main>
+    <Footer />
+    </div>
   );
 }
