@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import Navigation from "../components/Navigation";
+import Footer from "../components/Footer";
 import {
   ADDRESS,
   BANK,
@@ -13,7 +15,6 @@ import {
   NIGER_DELTA_STATES,
   PAY_ENDPOINT,
   LEAD_ENDPOINT,
-  PHONE_DISPLAY,
   PRICE_NORMAL,
   SEATS_AVAILABLE,
   WHATSAPP_NUMBER,
@@ -231,23 +232,28 @@ export default function Genesis2Client() {
   const input = "mt-1 w-full rounded-xl border border-[#E8D9CF] bg-white px-4 py-3 text-[15px] outline-none focus:border-[#FF904E]";
 
   return (
-    <div style={{ fontFamily: "Poppins, system-ui, sans-serif", background: CREAM, color: BROWN }} className="pb-20 md:pb-0">
+    <div className="pb-20 md:pb-0">
+      {/* Sitewide header, same as Project Genesis 1 */}
+      <header className="sticky top-0 z-50 bg-white px-2 py-2 shadow-sm">
+        <Navigation />
+      </header>
+
+      <div style={{ fontFamily: "Poppins, system-ui, sans-serif", background: CREAM, color: BROWN }}>
       {/* eslint-disable-next-line @next/next/no-page-custom-font */}
       <link
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,800;1,900&display=swap"
       />
 
-      {/* Top bar */}
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
-        <Image src="/Futurelabs-logo.png" alt="FutureLabs" width={140} height={28} priority className="h-auto w-[120px] md:w-[140px]" />
+      {/* Sponsor strip */}
+      <div className="mx-auto flex max-w-5xl items-center justify-end px-4 pt-4">
         <div className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 shadow-sm">
           <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: "#B4501A" }}>
             Sponsored by
           </span>
           <Image src="/images/pind-logo.png" alt="PIND Foundation" width={87} height={36} className="h-7 w-auto" />
         </div>
-      </header>
+      </div>
 
       {/* 1. Hero */}
       <section className="mx-auto max-w-5xl px-4 pb-10 pt-4 md:pt-10">
@@ -564,35 +570,6 @@ export default function Genesis2Client() {
         </div>
       </section>
 
-      {/* 8. Footer */}
-      <footer className="px-4 py-10 text-white" style={{ background: BROWN }}>
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 text-sm md:flex-row md:items-center md:justify-between">
-          <div className="space-y-1">
-            <p>{ADDRESS}</p>
-            <p>
-              <a href={`tel:+${WHATSAPP_NUMBER}`} className="underline">
-                {PHONE_DISPLAY}
-              </a>
-            </p>
-            <p>
-              <a href="https://www.futurelabs.ng" className="underline">
-                www.futurelabs.ng
-              </a>
-            </p>
-            <p className="pt-2 text-xs opacity-80">Sponsored by PIND</p>
-          </div>
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello FutureLabs, I have a question about Project Genesis 2.")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-fit rounded-full px-6 py-3 font-semibold"
-            style={{ background: ORANGE, color: BROWN }}
-          >
-            Chat on WhatsApp
-          </a>
-        </div>
-      </footer>
-
       {/* Sticky mobile bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8D9CF] bg-white/95 p-3 md:hidden">
         <button
@@ -604,6 +581,10 @@ export default function Genesis2Client() {
           {cta}
         </button>
       </div>
+      </div>
+
+      {/* Sitewide footer, same as Project Genesis 1 */}
+      <Footer />
     </div>
   );
 }
