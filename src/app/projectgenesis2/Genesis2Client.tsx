@@ -72,7 +72,7 @@ const FAQ = [
   ],
   [
     "How long is the course?",
-    `The course runs for 6 months, with classes 3 times a week. Classes start on ${CLASSES_START}.`,
+    `Most courses run for 6 months. Content Creation runs for 3 months. Classes hold 3 times a week and start on ${CLASSES_START}.`,
   ],
   [
     "Can I pay in instalments?",
@@ -336,6 +336,7 @@ export default function Genesis2Client() {
               <div>
                 <h3 className="font-semibold">{c.title}</h3>
                 <p className="text-sm text-[#B4501A]">{c.hook}</p>
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider">{c.months} months</p>
               </div>
             </li>
           ))}
@@ -361,7 +362,7 @@ export default function Genesis2Client() {
           ))}
         </div>
         <p className="mt-4 text-sm">
-          Hybrid training with an internship. The course runs for 6 months, with classes 3 times a week. Classes start {CLASSES_START} at {ADDRESS} and online.
+          Hybrid training with an internship. Most courses run for 6 months and Content Creation runs for 3 months, with classes 3 times a week. Classes start {CLASSES_START} at {ADDRESS} and online.
         </p>
       </section>
 
@@ -487,7 +488,7 @@ export default function Genesis2Client() {
               <option value="">Choose a course</option>
               {COURSES.map((c) => (
                 <option key={c.slug} value={c.slug}>
-                  {c.title}
+                  {c.title} ({c.months} months)
                 </option>
               ))}
             </select>

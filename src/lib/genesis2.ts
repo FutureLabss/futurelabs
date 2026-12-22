@@ -58,17 +58,18 @@ export const VERIFY_ENDPOINT = `${FUNCTIONS}/paystack-verify`;
  */
 export const LEAD_ENDPOINT = `${FUNCTIONS}/capture-lead`;
 
+/** Course length in months. Every course is 6 months except Content Creation (3 months). */
 export const COURSES = [
-  { slug: "software-engineering", title: "Software Engineering", hook: "Turn ideas into apps people actually use." },
-  { slug: "machine-learning-ai", title: "Machine Learning & AI", hook: "Teach computers to learn, predict and see." },
-  { slug: "ai-automation", title: "AI Automation", hook: "Let AI do the busywork while you do the big work." },
-  { slug: "cybersecurity", title: "Cybersecurity", hook: "Be the reason hackers fail." },
-  { slug: "data-analysis", title: "Data Analysis", hook: "Find the story hiding in the numbers." },
-  { slug: "product-design", title: "Product Design", hook: "Design apps people love to tap." },
-  { slug: "graphic-design", title: "Graphic Design", hook: "Make brands impossible to scroll past." },
-  { slug: "digital-marketing", title: "Digital Marketing", hook: "Get brands seen, clicked and bought." },
-  { slug: "virtual-assistance", title: "Virtual Assistance", hook: "Work for clients worldwide, from anywhere." },
-  { slug: "content-creation", title: "Content Creation", hook: "Make content people share, save and follow." },
+  { slug: "software-engineering", title: "Software Engineering", months: 6, hook: "Turn ideas into apps people actually use." },
+  { slug: "machine-learning-ai", title: "Machine Learning & AI", months: 6, hook: "Teach computers to learn, predict and see." },
+  { slug: "ai-automation", title: "AI Automation", months: 6, hook: "Let AI do the busywork while you do the big work." },
+  { slug: "cybersecurity", title: "Cybersecurity", months: 6, hook: "Be the reason hackers fail." },
+  { slug: "data-analysis", title: "Data Analysis", months: 6, hook: "Find the story hiding in the numbers." },
+  { slug: "product-design", title: "Product Design", months: 6, hook: "Design apps people love to tap." },
+  { slug: "graphic-design", title: "Graphic Design", months: 6, hook: "Make brands impossible to scroll past." },
+  { slug: "digital-marketing", title: "Digital Marketing", months: 6, hook: "Get brands seen, clicked and bought." },
+  { slug: "virtual-assistance", title: "Virtual Assistance", months: 6, hook: "Work for clients worldwide, from anywhere." },
+  { slug: "content-creation", title: "Content Creation", months: 3, hook: "Make content people share, save and follow." },
 ] as const;
 
 export function offerIsOpen(now: number = Date.now()): boolean {
